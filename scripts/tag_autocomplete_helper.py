@@ -255,7 +255,8 @@ def get_embeddings(sd_model):
         for key, emb in (skipped | loaded).items():
             filename = getattr(emb, "filename", None)
             
-            if filename is None:
+            # Runtime embeddings can have an empty filename.
+            if not filename or Path(filename) == Path("."):
                 if emb.shape is None:
                     emb_unknown.append((Path(key), key, ""))
                 elif emb.shape == V1_SHAPE:
